@@ -1,4 +1,5 @@
 import PptxGenJSImport from "pptxgenjs";
+import "./run";
 
 type PptxConstructor = new () => {
   addSlide: () => {

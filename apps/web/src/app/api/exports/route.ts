@@ -3,11 +3,19 @@ import { NextResponse } from "next/server";
 import { ExportCreateRequest, ExportCreateResponse } from "@slideforge/contracts";
 import { db } from "@/server/db";
 
-import { presentations } from "@slideforge/core/src/db/schema";
-import { exportsTable } from "@slideforge/core/src/db/schema";
-import { eq } from "drizzle-orm";
+// ⛔️ Pas de deep-import depuis @slideforge/core/src/...
+// ✅ On réutilise les helpers “repo” du core (injection conn)
+import { getPresentation } from "@slideforge/core/src/repo/presentations.repo";
+import { createExport } from "@slideforge/core/src/repo/exports.repo";
 
 export async function POST(req: Request) {
+  if (!db) {
+    return NextResponse.json(
+      { error: "Server misconfigured: DATABASE_URL missing" },
+      { status: 500 },
+    );
+  }
+
   const body = await req.json().catch(() => null);
   const parsed = ExportCreateRequest.safeParse(body);
 
@@ -20,19 +28,17 @@ export async function POST(req: Request) {
 
   const { presentationId, format } = parsed.data;
 
-  // ensure presentation exists
-  const pres = await db.select().from(presentations).where(eq(presentations.id, presentationId));
-  if (!pres[0]) {
+  const pres = await getPresentation(db, presentationId);
+  if (!pres) {
     return NextResponse.json({ error: "Presentation not found" }, { status: 404 });
   }
 
-  const rows = await db
-    .insert(exportsTable)
-    .values({ presentationId, format, status: "queued" })
-    .returning();
+  const created = await createExport(db, { presentationId, format });
 
-  const created = rows[0];
-  const res = ExportCreateResponse.parse({ exportId: created.id, status: created.status });
+  const res = ExportCreateResponse.parse({
+    exportId: created.id,
+    status: created.status,
+  });
 
   return NextResponse.json(res);
 }
