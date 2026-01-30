@@ -10,3 +10,7 @@ coverage
 .turbo
 .DS_Store
 Thumbs.db
+# SlideForge worker outputs
+services/worker/*.pptx
+services/worker/out/
+
