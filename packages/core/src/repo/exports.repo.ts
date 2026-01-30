@@ -66,3 +66,10 @@ export async function markFailed(conn: DbClient, id: string, error: string) {
 
   return rows[0] ?? null;
 }
+export async function listExportsByPresentationId(conn: DbClient, presentationId: string) {
+  return conn
+    .select()
+    .from(exportsTable)
+    .where(eq(exportsTable.presentationId, presentationId))
+    .orderBy(exportsTable.createdAt);
+}
