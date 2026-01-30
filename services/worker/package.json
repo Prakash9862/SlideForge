@@ -20,7 +20,7 @@
   "devDependencies": {
     "@slideforge/eslint-config": "workspace:*",
     "@slideforge/tsconfig": "workspace:*",
-    "@types/node": "^20.19.30",
+    "@types/node": "^25.1.0",
     "tsx": "^4.19.2",
     "typescript": "^5.4.0"
   }
