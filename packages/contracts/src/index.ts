@@ -1,1 +1,1 @@
-export {};
+export * from "./presentation.schema";

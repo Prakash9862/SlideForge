@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: slideforge_db
+    environment:
+      POSTGRES_USER: slideforge
+      POSTGRES_PASSWORD: slideforge
+      POSTGRES_DB: slideforge
+    ports:
+      - "5432:5432"
+    volumes:
+      - slideforge_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U slideforge -d slideforge"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  slideforge_pg:

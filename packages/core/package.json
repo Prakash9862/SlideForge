@@ -7,10 +7,18 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "echo \"(test) not implemented\""
+    "test": "echo \"(test) not implemented\"",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "devDependencies": {
     "@slideforge/eslint-config": "workspace:*",
-    "@slideforge/tsconfig": "workspace:*"
+    "@slideforge/tsconfig": "workspace:*",
+    "@types/pg": "^8.16.0",
+    "drizzle-kit": "^0.31.8"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.1",
+    "pg": "^8.17.2"
   }
 }

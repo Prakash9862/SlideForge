@@ -3,15 +3,25 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "main": "src/index.ts",
+  "main": "dist/index.js",
   "scripts": {
-    "dev": "node --watch src/index.ts",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "echo \"(test) not implemented\""
   },
+  "dependencies": {
+    "@slideforge/contracts": "workspace:*",
+    "@slideforge/core": "workspace:*",
+    "pptxgenjs": "^4.0.1"
+  },
   "devDependencies": {
     "@slideforge/eslint-config": "workspace:*",
-    "@slideforge/tsconfig": "workspace:*"
+    "@slideforge/tsconfig": "workspace:*",
+    "@types/node": "^20.19.30",
+    "tsx": "^4.19.2",
+    "typescript": "^5.4.0"
   }
 }
