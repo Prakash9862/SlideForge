@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",
-    "@commitlint/config-conventional": "^19.6.0",
+    "@commitlint/config-conventional": "^20.4.0",
     "@eslint/js": "^9.19.0",
     "@slideforge/eslint-config": "workspace:*",
     "@slideforge/tsconfig": "workspace:*",
