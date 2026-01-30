@@ -1,18 +1,12 @@
 import { Pool } from "pg";
 import { drizzle } from "drizzle-orm/node-postgres";
-
 import * as schema from "./schema";
 
-// Pool PostgreSQL (Node.js)
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-});
+export function createDb(databaseUrl: string) {
+  const pool = new Pool({ connectionString: databaseUrl });
 
-// Instance Drizzle canonique
-export const db = drizzle(pool, {
-  schema,
-  logger: false,
-});
+  // logger:false pour éviter le bruit (on pourra le rendre paramétrable plus tard)
+  return drizzle(pool, { schema, logger: false });
+}
 
-// Optionnel : export du pool si un jour tu en as besoin ailleurs
-export { pool };
+export type DbClient = ReturnType<typeof createDb>;

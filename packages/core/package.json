@@ -7,7 +7,8 @@
   "scripts": {
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "echo \"(test) not implemented\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate"
   },
@@ -15,6 +16,7 @@
     "@slideforge/eslint-config": "workspace:*",
     "@slideforge/tsconfig": "workspace:*",
     "@types/pg": "^8.16.0",
+    "dotenv": "^17.2.3",
     "drizzle-kit": "^0.31.8"
   },
   "dependencies": {
