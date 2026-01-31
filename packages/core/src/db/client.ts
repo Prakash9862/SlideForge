@@ -1,12 +1,17 @@
-import { Pool } from "pg";
 import { drizzle } from "drizzle-orm/node-postgres";
-import * as schema from "./schema";
+import { Pool } from "pg";
 
-export function createDb(databaseUrl: string) {
-  const pool = new Pool({ connectionString: databaseUrl });
-
-  // logger:false pour éviter le bruit (on pourra le rendre paramétrable plus tard)
-  return drizzle(pool, { schema, logger: false });
-}
+import * as schema from "./schema.js";
 
 export type DbClient = ReturnType<typeof createDb>;
+
+export function createDb(databaseUrl: string = process.env.DATABASE_URL ?? "") {
+  if (!databaseUrl) {
+    throw new Error("DATABASE_URL missing");
+  }
+
+  const pool = new Pool({ connectionString: databaseUrl });
+
+  // drizzle() renvoie un client avec .select/.insert/.update + transaction()
+  return drizzle(pool, { schema });
+}

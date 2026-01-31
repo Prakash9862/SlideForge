@@ -1,12 +1,8 @@
+// apps/web/src/app/api/exports/route.ts
 import { NextResponse } from "next/server";
-
 import { ExportCreateRequest, ExportCreateResponse } from "@slideforge/contracts";
 import { db } from "@/server/db";
-
-// ⛔️ Pas de deep-import depuis @slideforge/core/src/...
-// ✅ On réutilise les helpers “repo” du core (injection conn)
-import { getPresentation } from "@slideforge/core/src/repo/presentations.repo";
-import { createExport } from "@slideforge/core/src/repo/exports.repo";
+import { getPresentation, createExport } from "@slideforge/core";
 
 export async function POST(req: Request) {
   if (!db) {
@@ -42,3 +38,4 @@ export async function POST(req: Request) {
 
   return NextResponse.json(res);
 }
+

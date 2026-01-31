@@ -1,20 +1,28 @@
-import { NextResponse } from "next/server";
+// apps/web/src/app/api/exports/[id]/route.ts
+import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/server/db";
-import { exportsTable } from "@slideforge/core/src/db/schema";
-import { eq } from "drizzle-orm";
+import { getExport } from "@slideforge/core";
 
-const Params = z.object({ id: z.string().uuid() });
+const ParamsSchema = z.object({ id: z.string().uuid() });
 
-export async function GET(_: Request, ctx: { params: { id: string } }) {
-  const parsed = Params.safeParse(ctx.params);
+export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+  if (!db) {
+    return NextResponse.json(
+      { error: "Server misconfigured: DATABASE_URL missing" },
+      { status: 500 },
+    );
+  }
+
+  const raw = await ctx.params;
+  const parsed = ParamsSchema.safeParse(raw);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid id" }, { status: 400 });
   }
 
-  const rows = await db.select().from(exportsTable).where(eq(exportsTable.id, parsed.data.id));
-  const job = rows[0] ?? null;
-
+  const job = await getExport(db, parsed.data.id);
   if (!job) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
   return NextResponse.json(job);
 }
+

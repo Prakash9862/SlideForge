@@ -1,7 +1,7 @@
 import { and, eq } from "drizzle-orm";
 
-import type { DbClient } from "../db/client";
-import { exportsTable } from "../db/schema";
+import type { DbClient } from "../db/client.js";
+import { exportsTable } from "../db/schema.js";
 
 export type ExportStatus = "queued" | "running" | "done" | "failed";
 export type ExportFormat = "pptx";
@@ -66,10 +66,44 @@ export async function markFailed(conn: DbClient, id: string, error: string) {
 
   return rows[0] ?? null;
 }
+
 export async function listExportsByPresentationId(conn: DbClient, presentationId: string) {
   return conn
     .select()
     .from(exportsTable)
     .where(eq(exportsTable.presentationId, presentationId))
     .orderBy(exportsTable.createdAt);
+}
+
+/**
+ * Claim atomique “logique” (safe enough) :
+ * - prend le plus ancien queued
+ * - tente markRunning (condition status=queued)
+ * - si course perdue, retourne null (le worker repoll)
+ */
+export async function claimNextQueuedExport(conn: DbClient) {
+  // 1) on prend le plus ancien queued
+  const queued = await conn
+    .select()
+    .from(exportsTable)
+    .where(eq(exportsTable.status, "queued"))
+    .orderBy(exportsTable.createdAt)
+    .limit(1);
+
+  const job = queued[0];
+  if (!job) return null;
+
+  // 2) lock transactionnel (queued -> running)
+  const locked = await conn
+    .update(exportsTable)
+    .set({ status: "running", updatedAt: new Date() })
+    .where(
+      and(
+        eq(exportsTable.id, job.id),
+        eq(exportsTable.status, "queued"),
+      ),
+    )
+    .returning();
+
+  return locked[0] ?? null;
 }
