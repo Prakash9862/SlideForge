@@ -1,6 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import PptxGenJS from "pptxgenjs";
+import PptxGenJSModule from "pptxgenjs";
+
+const PptxGenJS =
+  (PptxGenJSModule as unknown as { default: typeof PptxGenJSModule }).default ?? PptxGenJSModule;
 
 type Params = {
   exportId: string;
