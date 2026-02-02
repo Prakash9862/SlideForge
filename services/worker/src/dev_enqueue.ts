@@ -65,6 +65,6 @@ async function main() {
 }
 
 main().catch((e) => {
-  const msg = e instanceof Error ? e.stack ?? e.message : String(e);
+  const msg = e instanceof Error ? (e.stack ?? e.message) : String(e);
   die("dev_enqueue failed", msg);
 });

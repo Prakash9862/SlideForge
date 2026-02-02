@@ -41,7 +41,6 @@ async function processOne(db: DbClient) {
 export async function runForever() {
   const db = createDb(env.DATABASE_URL);
 
-  // eslint-disable-next-line no-constant-condition
   while (true) {
     await processOne(db);
     await new Promise((r) => setTimeout(r, env.POLL_INTERVAL_MS));
@@ -49,7 +48,6 @@ export async function runForever() {
 }
 
 runForever().catch((e) => {
-  // eslint-disable-next-line no-console
   console.error(e);
   process.exit(1);
 });

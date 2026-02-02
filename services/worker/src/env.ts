@@ -46,9 +46,9 @@ const parsed = EnvSchema.safeParse(process.env);
 
 if (!parsed.success) {
   // message lisible (pas juste une stack Zod brutale)
-  // eslint-disable-next-line no-console
+
   console.error("❌ Worker env invalid");
-  // eslint-disable-next-line no-console
+
   console.error(JSON.stringify(parsed.error.flatten(), null, 2));
   process.exit(1);
 }

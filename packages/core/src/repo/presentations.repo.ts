@@ -35,6 +35,9 @@ export async function updatePresentation(
 }
 
 export async function deletePresentation(conn: Conn, id: string) {
-  const rows = await conn.delete(presentationsTable).where(eq(presentationsTable.id, id)).returning();
+  const rows = await conn
+    .delete(presentationsTable)
+    .where(eq(presentationsTable.id, id))
+    .returning();
   return rows[0] ?? null;
 }

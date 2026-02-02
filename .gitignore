@@ -13,4 +13,16 @@ Thumbs.db
 # SlideForge worker outputs
 services/worker/*.pptx
 services/worker/out/
+# Next
+apps/web/.next/
+apps/web/.turbo/
+apps/web/out/
+
+# Node
+**/node_modules/
+**/dist/
+**/*.log
+
+# Worker – si tsx génère des js localement
+services/worker/src/**/*.js
 

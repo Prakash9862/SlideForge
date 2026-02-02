@@ -97,12 +97,7 @@ export async function claimNextQueuedExport(conn: DbClient) {
   const locked = await conn
     .update(exportsTable)
     .set({ status: "running", updatedAt: new Date() })
-    .where(
-      and(
-        eq(exportsTable.id, job.id),
-        eq(exportsTable.status, "queued"),
-      ),
-    )
+    .where(and(eq(exportsTable.id, job.id), eq(exportsTable.status, "queued")))
     .returning();
 
   return locked[0] ?? null;

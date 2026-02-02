@@ -28,7 +28,13 @@ export async function generatePptxToFile(params: Params): Promise<string> {
 
   const slide = pptx.addSlide();
   slide.addText("SlideForge export", { x: 0.6, y: 0.6, w: 12, h: 1, fontSize: 32 });
-  slide.addText(`presentationId: ${presentationId}`, { x: 0.6, y: 1.7, w: 12, h: 0.6, fontSize: 14 });
+  slide.addText(`presentationId: ${presentationId}`, {
+    x: 0.6,
+    y: 1.7,
+    w: 12,
+    h: 0.6,
+    fontSize: 14,
+  });
   slide.addText(`exportId: ${exportId}`, { x: 0.6, y: 2.3, w: 12, h: 0.6, fontSize: 14 });
 
   // Écrit sur disque
@@ -36,4 +42,3 @@ export async function generatePptxToFile(params: Params): Promise<string> {
 
   return outPath;
 }
-
