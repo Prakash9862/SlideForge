@@ -25,4 +25,6 @@ apps/web/out/
 
 # Worker – si tsx génère des js localement
 services/worker/src/**/*.js
+# worker runtime outputs
+.exports/
 

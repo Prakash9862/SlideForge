@@ -1,10 +1,14 @@
-// apps/web/src/app/api/exports/route.ts
-import { NextResponse } from "next/server";
-import { ExportCreateRequest, ExportCreateResponse } from "@slideforge/contracts";
-import { db } from "@/server/db";
-import { getPresentation, createExport } from "@slideforge/core";
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
 
-export async function POST(req: Request) {
+import { db } from "@/server/db";
+import { listExportsByPresentationId } from "@slideforge/core";
+
+const QuerySchema = z.object({
+  presentationId: z.string().uuid(),
+});
+
+export async function GET(req: NextRequest) {
   if (!db) {
     return NextResponse.json(
       { error: "Server misconfigured: DATABASE_URL missing" },
@@ -12,29 +16,18 @@ export async function POST(req: Request) {
     );
   }
 
-  const body = await req.json().catch(() => null);
-  const parsed = ExportCreateRequest.safeParse(body);
+  const url = new URL(req.url);
+  const raw = { presentationId: url.searchParams.get("presentationId") };
 
+  const parsed = QuerySchema.safeParse(raw);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Invalid request", details: parsed.error.flatten() },
+      { error: "Invalid query", details: parsed.error.flatten() },
       { status: 400 },
     );
   }
 
-  const { presentationId, format } = parsed.data;
+  const items = await listExportsByPresentationId(db, parsed.data.presentationId);
 
-  const pres = await getPresentation(db, presentationId);
-  if (!pres) {
-    return NextResponse.json({ error: "Presentation not found" }, { status: 404 });
-  }
-
-  const created = await createExport(db, { presentationId, format });
-
-  const res = ExportCreateResponse.parse({
-    exportId: created.id,
-    status: created.status,
-  });
-
-  return NextResponse.json(res);
+  return NextResponse.json({ items }, { status: 200 });
 }
