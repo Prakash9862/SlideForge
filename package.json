@@ -43,7 +43,7 @@
     "@slideforge/contracts": "workspace:*",
     "@slideforge/core": "workspace:*",
     "drizzle-orm": "^0.45.1",
-    "pg": "^8.17.2",
+    "pg": "^8.18.0",
     "pptxgenjs": "^4.0.1",
     "zod": "^4.3.6"
   }
